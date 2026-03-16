@@ -80,8 +80,8 @@ async function iniciarCamara() {
     stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: 'user' }
     });
-    video.srcObject = stream;
-    await video.play();
+    video.setAttribute('playsinline', true);
+    video.setAttribute('muted', true);
 
     statusEl.textContent = 'Cargando modelo…';
 
