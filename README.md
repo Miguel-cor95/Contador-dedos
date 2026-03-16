@@ -2,12 +2,6 @@
 
 Detector en tiempo real que cuenta los dedos que tienes levantados usando la cámara. Hay dos versiones: una web que funciona directamente en el navegador y una versión de escritorio en Python.
 
-## Versión web
-
-Abre `index.html` en el navegador, pulsa **Iniciar cámara** y muestra tu mano. Sin instalaciones.
-
-Se puede desplegar en GitHub Pages sin ninguna configuración adicional.
-
 ## Versión Python
 
 Requiere Python 3.10, no instalar una version superior que da problemas.
