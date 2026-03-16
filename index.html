@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contador de dedos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Contador de dedos</h1>
+      <p>Muestra tu mano a la cámara</p>
+    </header>
+
+    <section class="controls">
+      <button id="startBtn">Iniciar cámara</button>
+      <button id="stopBtn" disabled>Detener</button>
+      <span id="status" class="status">Listo</span>
+    </section>
+
+    <section class="stage">
+      <div class="video-wrap">
+        <video id="inputVideo" autoplay playsinline></video>
+        <canvas id="outputCanvas"></canvas>
+      </div>
+      <div class="counter-panel">
+        <span id="fingerCount" class="count">—</span>
+        <span id="fingerLabel" class="label"></span>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://unpkg.com/@mediapipe/hands@0.4.1646424915/hands.js"></script>
+  <script defer src="https://unpkg.com/@mediapipe/drawing_utils@0.3.1620248257/drawing_utils.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
