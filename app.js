@@ -77,7 +77,9 @@ function onResults(results) {
 
 async function iniciarCamara() {
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user' }
+    });
     video.srcObject = stream;
     await video.play();
 
