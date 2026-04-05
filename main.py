@@ -39,7 +39,7 @@ def texto_label(n):
     return f"{n} dedos levantados"
 
 def main():
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
@@ -75,16 +75,25 @@ def main():
                 n = contar_dedos(lm)
                 texto = texto_label(n)
 
+                # Borde negro para el número
                 cv2.putText(frame, str(n), (30, 100),
-                            cv2.FONT_HERSHEY_SIMPLEX, 3, (26, 25, 23), 4)
+                            cv2.FONT_HERSHEY_SIMPLEX, 3, (0, 0, 0), 8)
+                # Color amarillo para el número (BGR)
+                cv2.putText(frame, str(n), (30, 100),
+                            cv2.FONT_HERSHEY_SIMPLEX, 3, (0, 255, 255), 4)
+                
+                # Borde negro para el texto
                 cv2.putText(frame, texto, (30, 140),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (138, 136, 128), 2)
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 4)
+                # Color blanco para el texto
+                cv2.putText(frame, texto, (30, 140),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
 
             cv2.imshow("Contador de dedos", frame)
 
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
-
+Q
     cap.release()
     cv2.destroyAllWindows()
 
