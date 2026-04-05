@@ -93,7 +93,6 @@ def main():
 
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
-Q
     cap.release()
     cv2.destroyAllWindows()
 
